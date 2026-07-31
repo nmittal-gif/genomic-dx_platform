@@ -1,0 +1,163 @@
+{
+  "organisms": {
+    "Escherichia coli": {
+
+      "virulence_genes": {
+        "high_risk": [
+          "stx2a",
+          "stx2d"
+        ],
+
+        "moderate_risk": [
+          "stx1"
+        ]
+      },
+
+      "amr_genes": {
+        "last_resort": [
+          "blaCTX-M",
+          "mcr",
+          "blaNDM",
+          "blaKPC",
+          "blaOXA-48"
+        ],
+
+        "common_amr": [
+          "tetA",
+          "tetB",
+          "tetM",
+          "sul1",
+          "sul2",
+          "sul3",
+          "strA",
+          "strB",
+          "dfrA1",
+          "aph(3')-Ia",
+          "dfrA12",
+          "blaTEM-1",
+          "aadA1",
+          "aadA2",
+          "floR",
+          "catA1"
+        ]
+      },
+
+      "categories": {
+        "super_hybrid": {
+          "score": 3,
+          "condition": "high_risk AND last_resort"
+        },
+
+        "high_risk": {
+          "score": 2,
+          "condition": "high_risk OR MDR OR last_resort"
+        },
+
+        "typical_pathogen": {
+          "score": 1,
+          "condition": "moderate_risk"
+        },
+
+        "baseline": {
+          "score": 0,
+          "condition": "default"
+        }
+      },
+
+      "mdr_threshold": 3
+    }
+  },
+
+  "mobilome_genes": {
+
+    "Toxin_Antitoxin_Genes": {
+      "product_keywords": [
+        "antitoxin",
+        "toxin"
+      ],
+
+      "gene_prefixes": [
+        "pem",
+        "ccd",
+        "hok",
+        "maz",
+        "rel",
+        "vap"
+      ]
+    },
+
+    "Segregation_Genes": {
+      "product_keywords": [
+        "segregation"
+      ],
+
+      "gene_prefixes": [
+        "par"
+      ]
+    },
+
+    "Replication_Genes": {
+      "product_keywords": [
+        "replication"
+      ],
+
+      "gene_prefixes": [
+        "rep"
+      ]
+    },
+
+    "Conjugation_Genes": {
+      "product_keywords": [
+        "conjugative"
+      ],
+
+      "gene_prefixes": [
+        "tra",
+        "trb",
+        "vir",
+        "pil",
+        "psi"
+      ]
+    }
+  },
+
+  "global_rules": {
+
+    "plasmid_prefixes": [
+      "inc",
+      "col"
+    ],
+
+    "amr_prefixes": [
+      "bla",
+      "mcr"
+    ]
+  },
+  "risk_category": {
+
+    "3": {
+        "selection": "ALL",
+        "top_n": 10
+    },
+
+    "2": {
+        "selection": "TOP",
+        "top_amr" : 10,
+        "top_virulence": 10
+    },
+
+    "1": {
+        "selection": "NONE",
+        "top_n": 10
+    },
+
+    "0": {
+        "selection": "NONE",
+        "top_n": 10
+    }
+  },
+
+  "scatterplot": {
+    "categories": [2,3]
+  }
+}

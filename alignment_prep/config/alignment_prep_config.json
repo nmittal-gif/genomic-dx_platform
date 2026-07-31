@@ -1,0 +1,26 @@
+{
+    "threads": 8,
+    "memory_mb": 16000,
+
+    "defaults": {
+        "conserved_region": {
+            "min_length": 400,
+            "max_length": 800,
+            "min_conservation": 80,
+            "max_gap_percent": 1,
+            "top_regions": 20
+        }
+    },
+
+    "overrides": {
+
+        "mcr": {
+            "conserved_region": {
+                "min_conservation": 70
+            }
+        }
+
+    }
+
+
+}
